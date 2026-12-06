@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+/*
+  Index copy — tokeni
+  Papir: hladna ofset bela (ne krem). Mastilo: pravo crno (K).
+  Procesne boje C, M, Y koriste se kao površine i preklopi, ne kao boja teksta.
+*/
+@theme {
+  --color-paper: #f2f3ef;
+  --color-paper-deep: #e4e6df;
+  --color-ink: #000000;
+  --color-graphite: #5d605b;
+  --color-cyan: #00a3e0;
+  --color-magenta: #e5007d;
+  --color-yellow: #ffe600;
+
+  --font-sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
+
+  --ease-press: cubic-bezier(0.2, 0.9, 0.1, 1);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-magenta);
+  outline-offset: 3px;
+}
+
+/* Široki display rez Archiva — glavni glas sajta */
+.type-wide {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+}
+.type-condensed {
+  font-stretch: 70%;
+  font-variation-settings: "wdth" 70;
+}
+
+/* Preklop boja kao kod ofset štampe */
+.overprint {
+  mix-blend-mode: multiply;
+}
+
+/* Tačkice kao u indeksu knjige */
+.leader {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted currentColor;
+  opacity: 0.35;
+  transform: translateY(-0.3em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes acc-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes acc-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+/* ---------- Responzivnost (mobile-first, od 320px naviše) ---------- */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+*,
+*::before,
+*::after {
+  min-width: 0;
+}
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+}
+img,
+video {
+  height: auto;
+}
+input,
+select,
+textarea {
+  font-size: max(16px, 1em); /* iPhone ne zumira */
+}
+
+/* Bočni razmak kontejnera, poštuje zaobljene ivice i "notch" na iPhone-u */
+.px-safe {
+  padding-left: max(clamp(1rem, 5vw, 2.5rem), env(safe-area-inset-left));
+  padding-right: max(clamp(1rem, 5vw, 2.5rem), env(safe-area-inset-right));
+}
+.pb-safe {
+  padding-bottom: max(2.5rem, calc(env(safe-area-inset-bottom) + 1.5rem));
+}
+
+/* Grupe dugmadi: prelamaju se u novi red, dugmad se šire da popune red */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.btn-row > * {
+  flex: 1 1 auto;
+  text-align: center;
+  white-space: normal;
+}
+@media (min-width: 640px) {
+  .btn-row > * {
+    flex: 0 1 auto;
+  }
+}
+
+/* Naslovi sekcija */
+.h-section {
+  font-size: clamp(1.75rem, 8.5vw, 4.25rem);
+  line-height: 0.98;
+  overflow-wrap: break-word;
+  hyphens: manual;
+  text-wrap: balance;
+}
+
+/* Kartice: same se slažu u kolone */
+.grid-cards {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.grid-cards-wide {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+}
